@@ -1,0 +1,19 @@
+name: extract
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p /tmp/d && unzip -o clerkship-score-deploy.zip -d /tmp/d
+          src=$(dirname "$(find /tmp/d -name index.html | head -n 1)")
+          cp -a "$src"/. .
+          rm clerkship-score-deploy.zip
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -A
+          git commit -m Deploy
+          git push
