@@ -9,9 +9,9 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Clerkship Part-I Score Checker 2026 | SSC INSIGHT Bengali">
 <meta property="og:description" content="Official answer key দিয়ে expected score ও rank দেখুন — SSC INSIGHT Bengali by Dyutimala Datta">
-<meta property="og:image" content="https://clerkship-score-checker.netlify.app/og.png">
+<meta property="og:image" content="https://titir95biplab-dotcom.github.io/clerkship-score-checker/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://clerkship-score-checker.netlify.app/og.png">
+<meta name="twitter:image" content="https://titir95biplab-dotcom.github.io/clerkship-score-checker/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@500;700;800;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -61,6 +61,42 @@ footer a{color:var(--gold)}
 .hide{display:none}
 .sec{font-weight:800;color:var(--gold);margin:22px 4px 0;font-size:19px}
 small{color:var(--mut)}
+
+/* live analytics */
+.analytics{border-color:#3b4470;background:linear-gradient(180deg,#171e3d,#121831)}
+.an-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.an-head h3{margin:0;font-size:20px}
+.live{display:inline-flex;align-items:center;gap:7px;background:#0c2a18;border:1px solid #1d5c36;color:#4ade80;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700}
+.live i{width:9px;height:9px;border-radius:50%;background:#22c55e;animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.55)}70%{box-shadow:0 0 0 9px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.an-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:14px 0;text-align:center}
+@media(max-width:560px){.an-stats{grid-template-columns:repeat(2,1fr)}}
+.an-stats div{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px 4px}
+.an-stats b{display:block;font-size:27px;font-family:Inter;color:var(--gold);line-height:1.15}
+.an-stats span{color:var(--mut);font-size:12.5px}
+.peak{text-align:center;background:#2a2110;border:1px solid #7c5a12;border-radius:12px;padding:9px 10px;margin:10px 0;font-size:15px}
+.peak b{color:var(--gold)}
+.hist{display:flex;align-items:flex-end;gap:3px;height:150px;margin-top:16px}
+.hbar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+.hbar .n{font-size:10.5px;color:var(--mut);font-family:Inter;margin-bottom:3px;min-height:13px}
+.hbar .bar{width:100%;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,#818cf8,#4f46e5);transition:height .7s ease;min-height:2px}
+.hbar.peakbar .bar{background:linear-gradient(180deg,#fcd34d,#f97316)}
+.hbar.peakbar .n{color:var(--gold);font-weight:800}
+.hlabels{display:flex;gap:3px;margin-top:5px}
+.hlabels span{flex:1;text-align:center;font-size:10px;color:var(--mut);font-family:Inter;min-width:0}
+.an-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
+@media(max-width:640px){.an-grid{grid-template-columns:1fr}}
+.an-grid h4{margin:12px 0 8px;color:var(--gold)}
+.rowline{display:grid;grid-template-columns:86px 1fr auto;gap:9px;align-items:center;margin:7px 0;font-size:14px}
+.rowline .track{height:10px;background:var(--card2);border-radius:99px;overflow:hidden}
+.rowline .fill{display:block;height:100%;background:linear-gradient(90deg,#6366f1,#a855f7);border-radius:99px;transition:width .7s ease}
+.rowline .val{color:var(--mut);font-size:13px;white-space:nowrap}
+.rowline .val b{color:var(--txt);font-family:Inter}
+.above{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:10px;text-align:center}
+.above div{background:var(--card2);border-radius:12px;padding:10px 4px}
+.above b{display:block;font-family:Inter;font-size:21px;color:#4ade80}
+.above span{color:var(--mut);font-size:12.5px}
+.an-note{text-align:center;margin:12px 0 0}
 iframe#nl-badge-frame{display:none!important}
 </style></head><body>
 <div class="scorebar hide" id="scorebar"><div class="in">
@@ -72,6 +108,12 @@ iframe#nl-badge-frame{display:none!important}
 <header><img src="logo.png" alt="SSC INSIGHT Bengali logo" width="84" height="84" style="border-radius:20px;display:block;margin:0 auto 10px"><span class="logo">SSC INSIGHT BENGALI</span>
 <h1>Clerkship Part-I<br>Score Checker 2026</h1>
 <p class="sub">by <b>Dyutimala Datta</b> · Official Provisional Answer Key (28.12.2026) অনুযায়ী</p></header>
+
+
+<div class="card analytics" id="analytics">
+<div class="an-head"><h3>📊 Live Score Analytics</h3><span class="live"><i></i>LIVE · প্রতি ৩০ সেকেন্ডে update</span></div>
+<div id="an-body"><p style="text-align:center;color:var(--mut)">ছাত্রদের score load হচ্ছে…</p></div>
+</div>
 
 <div class="card warn"><b>⚠️ আগে পড়ুন:</b> প্রশ্নগুলো <b>Series A</b> booklet-এর ক্রমে সাজানো। অন্য series (B/C/D)-এ একই প্রশ্ন অন্য ক্রমে ছিল — তাই নম্বর নয়, <b>প্রশ্ন মিলিয়ে</b> প্রতিটিতে সঠিক / ভুল / ছেড়ে দিয়েছি সিলেক্ট করুন। সঠিক উত্তর সবুজে দেখানো আছে।<br>
 <small>Scoring: সঠিক +1 · ভুল −0.25 · ছেড়ে দিলে 0 · মোট 100</small></div>
@@ -170,6 +212,7 @@ $('#submit').onclick=async()=>{
       body:JSON.stringify({device_id:deviceId,session:session.id,category:cat,score:r.score,correct:r.c,wrong:r.w,unattempted:r.u,updated_at:new Date().toISOString()})});
     localStorage.setItem('clerk_submitted',JSON.stringify({session:session.id,score:r.score,cat}));
   }catch(e){alert('Submit হয়নি — internet check করে আবার চেষ্টা করুন।');$('#submit').disabled=false;update();return;}
+  loadAnalytics();
   try{await showRank(r,cat);}catch(e){alert('Score submit হয়েছে, কিন্তু Rank load হয়নি — Rank Refresh আবার চেষ্টা করুন।');}
   $('#submit').disabled=false;update();
 };
@@ -210,6 +253,67 @@ function draw(dist,max,mine){
 }
 async function refreshRank(){if(window._lastRank)await showRank(window._lastRank.r,window._lastRank.cat)}
 setInterval(()=>{if(window._lastRank&&document.visibilityState==='visible')refreshRank()},30000);
+
+// ---- Live analytics (top) ----
+let anTimer=null;
+async function loadAnalytics(){
+  try{
+    const all=(await sb('clerkship_scores?select=score,session,category&limit=100000'))
+      .map(x=>({...x,score:Number(x.score)})).filter(x=>isFinite(x.score));
+    renderAnalytics(all);
+  }catch(e){
+    const b=$('#an-body');
+    if(b&&!b.dataset.ok)b.innerHTML='<p style="text-align:center;color:var(--mut)">Analytics load হয়নি — <a href="#" onclick="loadAnalytics();return false" style="color:var(--gold)">আবার চেষ্টা করুন</a></p>';
+  }
+}
+function mean(a){return a.length?a.reduce((s,v)=>s+v,0)/a.length:0}
+function fmt(v){return (Math.round(v*10)/10).toString().replace(/\.0$/,'')}
+function renderAnalytics(all){
+  const b=$('#an-body');if(!b)return;b.dataset.ok=1;
+  const scores=all.map(x=>x.score).sort((x,y)=>x-y),n=scores.length;
+  if(!n){b.innerHTML='<p style="text-align:center">এখনো কেউ submit করেননি — প্রথম আপনিই হোন!</p>';return}
+  const med=n%2?scores[(n-1)/2]:(scores[n/2-1]+scores[n/2])/2;
+  const buckets=Array(20).fill(0);
+  scores.forEach(s=>buckets[Math.max(0,Math.min(19,Math.floor(s/5)))]++);
+  const peakI=buckets.indexOf(Math.max(...buckets)),peakN=buckets[peakI],maxB=Math.max(...buckets,1);
+  const bars=buckets.map((v,i)=>`<div class="hbar ${i===peakI?'peakbar':''}" title="${i*5}–${i*5+5}: ${v} জন"><span class="n">${v||''}</span><span class="bar" style="height:${Math.max(2,v/maxB*118)}px"></span></div>`).join('');
+  const labels=buckets.map((v,i)=>`<span>${i%2===0?i*5:''}</span>`).join('');
+  const above=t=>Math.round(scores.filter(s=>s>=t).length/n*100);
+  const group=(key,order)=>{
+    const m={};all.forEach(x=>{const k=x[key]??'—';(m[k]=m[k]||[]).push(x.score)});
+    return order.filter(k=>m[k]).map(k=>[k,m[k]]);
+  };
+  const sessRows=group('session',[1,2,3]).map(([k,a])=>
+    `<div class="rowline"><span>Session ${['I','II','III'][k-1]}</span><span class="track"><span class="fill" style="width:${a.length/n*100}%"></span></span><span class="val"><b>${a.length} জন</b> · গড় ${fmt(mean(a))}</span></div>`).join('');
+  const catOrder=['General','OBC-A','OBC-B','SC','ST','EWS'];
+  const cats=group('category',catOrder).sort((x,y)=>y[1].length-x[1].length);
+  const catRows=cats.map(([k,a])=>
+    `<div class="rowline"><span>${k}</span><span class="track"><span class="fill" style="width:${a.length/n*100}%"></span></span><span class="val"><b>${a.length} জন</b> · গড় ${fmt(mean(a))}</span></div>`).join('');
+  const now=new Date().toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'});
+  b.innerHTML=`
+  <div class="an-stats">
+    <div><b>${n}</b><span>মোট ছাত্র submit করেছেন</span></div>
+    <div><b>${fmt(mean(scores))}</b><span>গড় Score</span></div>
+    <div><b>${fmt(med)}</b><span>Median Score</span></div>
+    <div><b>${fmt(scores[n-1])}</b><span>সর্বোচ্চ Score*</span></div>
+  </div>
+  <div class="peak">🎯 সবচেয়ে বেশি ছাত্র <b>${peakI*5}–${peakI*5+5}</b> score range-এ আছেন — <b>${peakN} জন</b> (${Math.round(peakN/n*100)}%)</div>
+  <div class="hist">${bars}</div><div class="hlabels">${labels}</div>
+  <p style="text-align:center;margin:4px 0 0"><small>Score distribution (প্রতি ৫ নম্বরের range-এ কতজন) · সোনালি bar = সবচেয়ে বেশি ছাত্রের range</small></p>
+  <div class="above">
+    <div><b>${above(60)}%</b><span>60 বা তার বেশি</span></div>
+    <div><b>${above(65)}%</b><span>65 বা তার বেশি</span></div>
+    <div><b>${above(70)}%</b><span>70 বা তার বেশি</span></div>
+  </div>
+  <div class="an-grid">
+    <div><h4>Session অনুযায়ী</h4>${sessRows}</div>
+    <div><h4>Category অনুযায়ী</h4>${catRows}</div>
+  </div>
+  <p class="an-note"><small>*Score ছাত্রদের নিজের দেওয়া তথ্য অনুযায়ী, যাচাই করা নয়। শেষ update: ${now} · যত ছাত্র submit করবেন, graph তত বদলাবে।</small></p>`;
+}
+loadAnalytics();
+anTimer=setInterval(()=>{if(document.visibilityState==='visible')loadAnalytics()},30000);
+
 // revisit: restore session + rank
 if(saved&&saved.session){selectSession(saved.session);
   const sub=JSON.parse(localStorage.getItem('clerk_submitted')||'null');
