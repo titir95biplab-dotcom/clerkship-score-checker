@@ -344,6 +344,17 @@ async function sb(path,opts={}){
   if(!r.ok)throw new Error(txt||('HTTP '+r.status));
   return txt?JSON.parse(txt):null; // return=minimal insert = 201 empty body
 }
+// PostgREST caps every response at 1000 rows (max-rows), whatever limit= asks.
+// Paginate with limit+offset (stable order on the device_id PK) until a short page.
+async function fetchAllScores(){
+  const PAGE=1000,all=[];
+  for(let offset=0;;offset+=PAGE){
+    const page=await sb(`clerkship_scores?select=score,session,category&order=device_id.asc&limit=${PAGE}&offset=${offset}`);
+    all.push(...page);
+    if(page.length<PAGE)break;
+  }
+  return all.map(x=>({...x,score:Number(x.score)}));
+}
 $('#submit').onclick=async()=>{
   const r=calc();if(r.done<100)return;
   $('#submit').disabled=true;$('#submit').textContent='Submit হচ্ছে…';
@@ -370,7 +381,7 @@ function meterSVG(score){
       stroke-dasharray="${(frac*C).toFixed(1)} ${C.toFixed(1)}"/></svg>`;
 }
 async function showRank(r,cat){
-  const all=(await sb('clerkship_scores?select=score,session,category&limit=100000')).map(x=>({...x,score:Number(x.score)}));
+  const all=await fetchAllScores();
   const mine=r.score;
   const rankOf=list=>list.filter(x=>x.score>mine).length+1;
   const pctOf=list=>list.length?Math.round(list.filter(x=>x.score<mine).length/list.length*1000)/10:0;
@@ -415,8 +426,7 @@ setInterval(()=>{if(window._lastRank&&document.visibilityState==='visible')refre
 let anTimer=null;
 async function loadAnalytics(){
   try{
-    const all=(await sb('clerkship_scores?select=score,session,category&limit=100000'))
-      .map(x=>({...x,score:Number(x.score)})).filter(x=>isFinite(x.score));
+    const all=(await fetchAllScores()).filter(x=>isFinite(x.score));
     renderAnalytics(all);
   }catch(e){
     const b=$('#an-body');
