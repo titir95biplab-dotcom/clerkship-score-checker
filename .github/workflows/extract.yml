@@ -1,0 +1,20 @@
+name: Extract
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  x:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 -c "import zipfile,os,shutil; z=zipfile.ZipFile('clerkship-score-deploy.zip'); print(z.namelist()); [shutil.copyfileobj(z.open(n), open(os.path.basename(n),'wb')) for n in z.namelist() if os.path.basename(n)]"
+          ls -la
+          sed -i 's|src="/|src="|g; s|href="/|href="|g' index.html
+          rm clerkship-score-deploy.zip
+          rm -rf .github
+          git config user.name actions-user
+          git config user.email a@a
+          git add -A
+          git commit -m Deploy
+          git push
